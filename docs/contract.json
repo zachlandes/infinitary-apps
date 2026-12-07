@@ -66829,6 +66829,9 @@
                         },
                         "branch": {
                           "type": "string"
+                        },
+                        "into": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -68820,6 +68823,9 @@
                   },
                   "branch": {
                     "type": "string"
+                  },
+                  "into": {
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -70726,6 +70732,9 @@
                           "type": "string"
                         },
                         "branch": {
+                          "type": "string"
+                        },
+                        "into": {
                           "type": "string"
                         }
                       },
@@ -76828,6 +76837,9 @@
                     },
                     "branch": {
                       "type": "string"
+                    },
+                    "into": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -78732,6 +78744,9 @@
                       "type": "string"
                     },
                     "branch": {
+                      "type": "string"
+                    },
+                    "into": {
                       "type": "string"
                     }
                   },
@@ -143549,6 +143564,9 @@
                         },
                         "branch": {
                           "type": "string"
+                        },
+                        "into": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -145502,6 +145520,9 @@
                           "type": "string"
                         },
                         "branch": {
+                          "type": "string"
+                        },
+                        "into": {
                           "type": "string"
                         }
                       },
