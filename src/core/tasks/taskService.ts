@@ -83,7 +83,7 @@ import { TaskArchive } from "./taskArchive";
 import { TaskCapture } from "./taskCapture";
 import { CLOSE_EVENT_KIND } from "./taskCloses";
 import { TaskDeliveries } from "./taskDeliveries";
-import { recordReference, updateTaskFields } from "./taskFieldEdits";
+import { type IntoPatch, recordReference, updateTaskFields } from "./taskFieldEdits";
 import { START_AGAIN_KEY, TaskGraph, TaskGraphRefusal } from "./taskGraph";
 import { RUN_NOTE_KEY } from "./taskOrigin";
 import { TaskPlacement } from "./taskPlacement";
@@ -147,7 +147,7 @@ import { liveWaitCycle, waitCycleWords } from "./waitCycles";
  * errors; a plain Error is a programming fault or an unknown id.
  */
 
-export type UpdateTaskPatch = {
+export type UpdateTaskPatch = IntoPatch & {
   placementRequirements?: PlacementRequirements | null;
   correctRequiredAction?: boolean;
   policies?: TaskPolicyEdits;
@@ -172,7 +172,6 @@ export type UpdateTaskPatch = {
   branchFrom?: string;
   /** The branch name unstarted work's branch starts with, already checked; empty clears it. */
   branch?: string;
-  into?: string; // The branch its work goes into, already checked; empty clears it.
   /**
    * The blocked_by task whose approved merge starts unstarted work
    * (docs/task-graph.md, "A part that starts at approval"), by id or key;

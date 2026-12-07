@@ -25,6 +25,9 @@ import { referenceRefusal } from "./taskRelationships";
 import type { TaskService, UpdateTaskPatch } from "./taskService";
 import { keyOrId, type TaskWriter, withShapeKey } from "./taskWriter";
 
+/** The branch unstarted work goes into, already checked; empty clears it. */
+export type IntoPatch = { into?: string };
+
 export type TaskFieldEditContext = {
   writer: TaskWriter;
   projects: ProjectStore;
