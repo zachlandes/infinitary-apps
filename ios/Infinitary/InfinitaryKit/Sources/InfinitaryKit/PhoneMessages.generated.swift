@@ -4284,10 +4284,13 @@ public enum PhoneMessages {
     public static func `settingsDevicesMapMode`() -> String { PhoneWords.format("settingsDevicesMapMode", []) }
     public static func `settingsDevicesMapNext`() -> String { PhoneWords.format("settingsDevicesMapNext", []) }
     public static func `settingsDevicesMapNoNewWork`() -> String { PhoneWords.format("settingsDevicesMapNoNewWork", []) }
+    public static func `settingsDevicesMapNoTailscale`() -> String { PhoneWords.format("settingsDevicesMapNoTailscale", []) }
     public static func `settingsDevicesMapPage`(`page`: String, `total`: String) -> String { PhoneWords.format("settingsDevicesMapPage", [`page`, `total`]) }
     public static func `settingsDevicesMapPrevious`() -> String { PhoneWords.format("settingsDevicesMapPrevious", []) }
     public static func `settingsDevicesMapReconnectingSsh`() -> String { PhoneWords.format("settingsDevicesMapReconnectingSsh", []) }
     public static func `settingsDevicesMapRestarting`() -> String { PhoneWords.format("settingsDevicesMapRestarting", []) }
+    public static func `settingsDevicesMapSigningIn`() -> String { PhoneWords.format("settingsDevicesMapSigningIn", []) }
+    public static func `settingsDevicesMapTailscaleCount`(`count`: String, `total`: String) -> String { PhoneWords.format("settingsDevicesMapTailscaleCount", [`count`, `total`]) }
     public static func `settingsDevicesMapTrying`() -> String { PhoneWords.format("settingsDevicesMapTrying", []) }
     public static func `settingsDevicesMapUpdating`() -> String { PhoneWords.format("settingsDevicesMapUpdating", []) }
     public static func `settingsDevicesMapWaitingForWork`() -> String { PhoneWords.format("settingsDevicesMapWaitingForWork", []) }
@@ -4435,8 +4438,11 @@ public enum PhoneMessages {
     public static func `settingsDevicesStrandedAsUser`(`user`: String) -> String { PhoneWords.format("settingsDevicesStrandedAsUser", [`user`]) }
     public static func `settingsDevicesStrandedThere`() -> String { PhoneWords.format("settingsDevicesStrandedThere", []) }
     public static func `settingsDevicesTailscaleAccount`(`account`: String) -> String { PhoneWords.format("settingsDevicesTailscaleAccount", [`account`]) }
+    public static func `settingsDevicesTailscaleApp`() -> String { PhoneWords.format("settingsDevicesTailscaleApp", []) }
     public static func `settingsDevicesTailscaleConsoleLink`() -> String { PhoneWords.format("settingsDevicesTailscaleConsoleLink", []) }
     public static func `settingsDevicesTailscaleError`() -> String { PhoneWords.format("settingsDevicesTailscaleError", []) }
+    public static func `settingsDevicesTailscaleGap`(`device`: String, `home`: String) -> String { PhoneWords.format("settingsDevicesTailscaleGap", [`device`, `home`]) }
+    public static func `settingsDevicesTailscaleGapHome`(`home`: String) -> String { PhoneWords.format("settingsDevicesTailscaleGapHome", [`home`]) }
     public static func `settingsDevicesTailscaleHttpsOff`() -> String { PhoneWords.format("settingsDevicesTailscaleHttpsOff", []) }
     public static func `settingsDevicesTailscaleKeyExpiry`(`when`: String) -> String { PhoneWords.format("settingsDevicesTailscaleKeyExpiry", [`when`]) }
     public static func `settingsDevicesTailscaleMagicDnsAndHttpsOff`() -> String { PhoneWords.format("settingsDevicesTailscaleMagicDnsAndHttpsOff", []) }
@@ -4447,6 +4453,7 @@ public enum PhoneMessages {
     public static func `settingsDevicesTailscaleOff`() -> String { PhoneWords.format("settingsDevicesTailscaleOff", []) }
     public static func `settingsDevicesTailscaleOffPlace`(`place`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOffPlace", [`place`]) }
     public static func `settingsDevicesTailscaleOnPlace`(`place`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOnPlace", [`place`]) }
+    public static func `settingsDevicesTailscaleOtherTailnet`(`device`: String, `home`: String, `tailnet`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOtherTailnet", [`device`, `home`, `tailnet`]) }
     public static func `settingsDevicesTailscaleSignIn`() -> String { PhoneWords.format("settingsDevicesTailscaleSignIn", []) }
     public static func `settingsDevicesTailscaleSignOut`() -> String { PhoneWords.format("settingsDevicesTailscaleSignOut", []) }
     public static func `settingsDevicesTailscaleStarting`() -> String { PhoneWords.format("settingsDevicesTailscaleStarting", []) }
@@ -10679,10 +10686,13 @@ extension PhoneWords {
         "settingsDevicesMapMode": [],
         "settingsDevicesMapNext": [],
         "settingsDevicesMapNoNewWork": [],
+        "settingsDevicesMapNoTailscale": [],
         "settingsDevicesMapPage": ["page", "total"],
         "settingsDevicesMapPrevious": [],
         "settingsDevicesMapReconnectingSsh": [],
         "settingsDevicesMapRestarting": [],
+        "settingsDevicesMapSigningIn": [],
+        "settingsDevicesMapTailscaleCount": ["count", "total"],
         "settingsDevicesMapTrying": [],
         "settingsDevicesMapUpdating": [],
         "settingsDevicesMapWaitingForWork": [],
@@ -10830,8 +10840,11 @@ extension PhoneWords {
         "settingsDevicesStrandedAsUser": ["user"],
         "settingsDevicesStrandedThere": [],
         "settingsDevicesTailscaleAccount": ["account"],
+        "settingsDevicesTailscaleApp": [],
         "settingsDevicesTailscaleConsoleLink": [],
         "settingsDevicesTailscaleError": [],
+        "settingsDevicesTailscaleGap": ["device", "home"],
+        "settingsDevicesTailscaleGapHome": ["home"],
         "settingsDevicesTailscaleHttpsOff": [],
         "settingsDevicesTailscaleKeyExpiry": ["when"],
         "settingsDevicesTailscaleMagicDnsAndHttpsOff": [],
@@ -10842,6 +10855,7 @@ extension PhoneWords {
         "settingsDevicesTailscaleOff": [],
         "settingsDevicesTailscaleOffPlace": ["place"],
         "settingsDevicesTailscaleOnPlace": ["place"],
+        "settingsDevicesTailscaleOtherTailnet": ["device", "home", "tailnet"],
         "settingsDevicesTailscaleSignIn": [],
         "settingsDevicesTailscaleSignOut": [],
         "settingsDevicesTailscaleStarting": [],

@@ -22,6 +22,7 @@ import { type Core, startCore } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
 import { ownWindowsBirth } from "@core/placed/windowsProcesses";
+import { readStandIns } from "@core/standIns";
 import { dataFolderRefusal } from "@core/storage/dataFolderRefusal";
 import { clearPrivateTemp, keepDataFolderPrivate } from "@core/storage/ownerOnly";
 import {
@@ -30,6 +31,7 @@ import {
 } from "@core/storage/savedDataCompatibility";
 import { keepRecordBeforeSourceRun } from "@core/storage/sourceRunCopy";
 import { createViewTailscaleDialer } from "@core/tailscale/clientDialer";
+import { standInPrivateNetwork } from "@core/tailscale/privateNetwork";
 import { DEV_STARTER_SETTING, markStarted } from "@core/update/devStarter";
 import { createInstalledUpdateChecker } from "@core/update/updateChecker";
 import { crewWorkHeldThere } from "@core/update/updateHold";
@@ -1249,6 +1251,7 @@ export async function startApp(
       // for the home's announcement (docs/devices.md, "Finding the home
       // again"): through a development run's dns-sd stand-in, so a test never
       // listens on this computer's own network; a packaged app ignores it.
+      const standInNetwork = standInPrivateNetwork(readStandIns(app.isPackaged, process.env));
       const findHome = homeFinder(
         isDev ? settingFrom(process.env, "DNS_SD")?.trim() || undefined : undefined,
       );
@@ -1268,6 +1271,7 @@ export async function startApp(
         keyReminders: () => keyReminders,
         keySystem: desktop.keys,
         dialTailscale: createViewTailscaleDialer(dataDir, app.isPackaged, process.resourcesPath),
+        ...(standInNetwork ? { privateNetwork: standInNetwork } : {}),
         joined: new JoinedHome(join(dataDir, "joined")),
         signIn: shellSignIn(dataDir, app.isPackaged),
         // Beside a run: its local door, its pictures, and this window's own look.
