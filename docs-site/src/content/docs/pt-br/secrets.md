@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "a552c09e0a418aab"
+    "a1b27500dda5730a"
   "#keep-a-secret":
     "b7dcb4bb45ef7e5d"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -15,7 +15,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "71b70beb032bd45f"
+    "891d80216ffce79a"
   "#move-secrets-from-another-tool":
     "f14128723a3f230e"
   "#keys-for-your-integrations":
@@ -23,7 +23,7 @@ source:
   "#use-history-and-backups":
     "b44ee82ee559b556"
   "#when-your-computer-cannot-confirm-you":
-    "d8ffc0c641e77bfd"
+    "74f5e2a158b80ce3"
   "#when-secrets-cannot-open":
     "bcca90b0ddfadcd4"
   "#signed-in-sites":
@@ -56,7 +56,7 @@ Em um computador que controla seu imediato de outro lugar, **Ajustes** e depois 
 Ali você pode adicionar, substituir e esquecer um segredo, encerrar um acesso, revisar ou cancelar um pedido em espera, e exportar ou excluir o **Histórico de uso**.
 **Desbloquear ou verificar de novo**, **Backup e restauração**, **Começar do zero** e configurar dispositivos que aprovam ficam no computador onde seu imediato mora.
 **Copiar valor** também funciona em uma janela vinculada de um Mac configurado para aprovar, após a confirmação com o Touch ID desse Mac.
-Em uma janela vinculada de um Mac já configurado para aprovar, você pode remover uma decisão salva ou parar as aprovações de um dispositivo usando o Touch ID ou a senha desse Mac.
+Em uma janela vinculada de um Mac ou PC com Windows já configurado para aprovar, você pode remover uma decisão salva ou parar as aprovações de um dispositivo usando o Touch ID, a senha ou o Windows Hello desse computador.
 Mudanças nos segredos, acessos e histórico de uso aparecem em **Atividade** com o nome do computador.
 
 ## Guardar um segredo {#keep-a-secret}
@@ -160,6 +160,8 @@ A partir daí, o cartão de um pedido no celular oferece **Só desta vez** e **A
 Cada Permitir pede Face ID, Touch ID ou o código do celular.
 Uma decisão que sempre permite uma execução, ou que a permite para uma tarefa, só é tomada no seu computador.
 Um Mac que controla seu imediato de outro lugar também pode aprovar usos, configurado do mesmo jeito pela linha dele.
+Um PC com Windows também pode, com o Windows Hello a cada Permitir.
+Se o Windows Hello não estiver configurado nesse PC, a linha dele diz para configurá-lo lá primeiro; sua senha do Windows nunca aprova no lugar dele.
 
 Para parar, desative esse botão, ou escolha **Parar aprovações** em **Dispositivos que aprovam**, dentro de **Acesso, histórico e recuperação**.
 
@@ -210,9 +212,9 @@ Nele, Segredos continua guardando os logins de **Integrações**, mas nenhum nov
 Um aviso no topo da seção Segredos diz isso e como mudar, por exemplo instalando o pacote .deb, .rpm ou Arch.
 **Adicionar segredo** e **Trazer de outra ferramenta** ficam desativados, assim como **Aprova usos de segredos** em Ajustes → **Dispositivos**, **Remover** em **Decisões salvas** e **Parar aprovações**.
 Um uso que você salvou com **Sempre permitir** continua rodando.
-Se um celular ou Mac já aprova usos de segredos, a seção diz o nome dele, assim como cada uso em espera: permita cada uso uma vez a partir dele, e **Adicionar segredo** e **Trazer de outra ferramenta** continuam ativados.
-Se uma janela vinculada de Mac já pode aprovar, Remover e Parar aprovações voltam a ficar disponíveis nos Ajustes de Segredos do imediato.
-Responda à pergunta ali e abra Segredos no Mac indicado para confirmar com o Touch ID ou a senha dele.
+Se um celular, Mac ou PC com Windows já aprova usos de segredos, a seção diz o nome dele, assim como cada uso em espera: permita cada uso uma vez a partir dele, e **Adicionar segredo** e **Trazer de outra ferramenta** continuam ativados.
+Se uma janela vinculada de Mac ou de PC com Windows já pode aprovar, Remover e Parar aprovações voltam a ficar disponíveis nos Ajustes de Segredos do imediato.
+Responda à pergunta ali e abra Segredos no computador indicado para confirmar com o Touch ID, a senha ou o Windows Hello dele.
 
 ## Quando Segredos não abre {#when-secrets-cannot-open}
 
