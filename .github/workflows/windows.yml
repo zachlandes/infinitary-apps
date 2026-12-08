@@ -808,6 +808,35 @@ jobs:
             $sum, $file = $line -split '\s+\*?', 2
             if ((Get-FileHash -Algorithm SHA256 $file).Hash.ToLower() -ne $sum) { throw "$file differs from the build's" }
           }
+      # Diagnostic only (tmp branch): read Windows' own protection, changing nothing.
+      - name: Read Windows' own protection before the update
+        continue-on-error: true
+        env:
+          WHEN: before
+        run: &protection-readout |
+          $dir = Join-Path $env:RUNNER_TEMP 'windows-evidence'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $since = (Get-Date).AddHours(-3)
+          & {
+            "--- Windows"
+            Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber | Format-List | Out-String
+            "--- Administrator token"
+            ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+            "--- Security Center antivirus products"
+            try { Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct -ErrorAction Stop | Select-Object displayName, productState, pathToSignedProductExe | Format-List | Out-String } catch { "unreadable: $($_.Exception.Message)" }
+            "--- Microsoft Defender status"
+            try { Get-MpComputerStatus -ErrorAction Stop | Select-Object AMServiceEnabled, AMRunningMode, AntivirusEnabled, RealTimeProtectionEnabled, BehaviorMonitorEnabled, IoavProtectionEnabled, OnAccessProtectionEnabled, IsTamperProtected, AntivirusSignatureVersion, AntivirusSignatureLastUpdated, SmartAppControlState | Format-List | Out-String } catch { "unreadable: $($_.Exception.Message)" }
+            "--- Microsoft Defender settings"
+            try { Get-MpPreference -ErrorAction Stop | Select-Object MAPSReporting, SubmitSamplesConsent, PUAProtection, EnableNetworkProtection, DisableRealtimeMonitoring, DisableBehaviorMonitoring, DisableScriptScanning, DisableIOAVProtection | Format-List | Out-String } catch { "unreadable: $($_.Exception.Message)" }
+            "--- Smart App Control policy (0 off, 1 on, 2 evaluation)"
+            try { (Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' -Name VerifiedAndReputablePolicyState -ErrorAction Stop).VerifiedAndReputablePolicyState } catch { "unreadable: $($_.Exception.Message)" }
+            "--- Microsoft Defender detections"
+            try { Get-MpThreatDetection -ErrorAction Stop | Format-List | Out-String } catch { "unreadable: $($_.Exception.Message)" }
+            "--- Microsoft Defender operational events since $since"
+            try { Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Windows Defender/Operational'; StartTime = $since } -ErrorAction Stop | Where-Object { $_.Id -notin 1150, 1151, 2000, 2002, 2010 } | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List | Out-String -Width 400 } catch { "unreadable: $($_.Exception.Message)" }
+            "--- Code integrity events since $since"
+            try { Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-CodeIntegrity/Operational'; StartTime = $since; Id = 3033, 3034, 3076, 3077, 3089 } -ErrorAction Stop | Select-Object TimeCreated, Id, Message | Format-List | Out-String -Width 400 } catch { "unreadable: $($_.Exception.Message)" }
+          } *>&1 | Tee-Object -FilePath (Join-Path $dir "protection-$env:WHEN.txt")
       # The channel's older test version, as a person's double-click runs it.
       - name: Install the older version
         working-directory: ${{ runner.temp }}/windows-installer
@@ -825,6 +854,12 @@ jobs:
           INFINITARY_UPDATE_CHANNEL: ${{ matrix.channel }}
           INFINITARY_UPDATE_INSTALLERS: ${{ runner.temp }}/windows-installer
         run: pnpm exec playwright test --config playwright.windows.config.ts tests/windows/windows-update.spec.ts
+      - name: Read what Windows' own protection saw during the update
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          WHEN: after
+        run: *protection-readout
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
         with:
