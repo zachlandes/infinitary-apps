@@ -2085,12 +2085,12 @@ The app ticks at its own period, so a minute pass may or may not fall in a stret
 
 `pnpm bench:board` measures what a person feels and what a message costs on this Mac, and prints it as JSON on standard output; it grades nothing.
 Run `pnpm build` first and run it on a quiet Mac: it takes about five minutes, and shows the app's window and a grey cover over the whole screen for two of them.
-`INFINITARY_BOARD_PARTS` picks the parts to run, from `launch`, `claude` and `pi` (all three when unset).
+`INFINITARY_BOARD_PARTS` picks the parts to run, from `launch`, `words`, `claude` and `pi` (all four when unset).
 It launches the built app through `tests/e2e/launch.ts` in a throwaway data folder and HOME, with the stand-in model and the stand-in service manager (`tests/e2e/serviceManagerStandIn.ts`), never a real sign-in.
 Its launch and at-rest parts start the app through a small entry that first removes the switches Playwright adds to keep a hidden window painting, so a covered window may slow down as a person's does.
 Its own Playwright configuration, `playwright.board.config.ts`, runs only `scripts/board/board.spec.ts`, so no journey lane, CI job or batch runs it.
 
-It reads three things:
+It reads four things:
 
 - **Launch.**
   Five cold launches, with no run in the background so the window starts one, and five relaunches beside the run the window before left running, each after one launch that is not counted.
@@ -2102,6 +2102,9 @@ It reads three things:
   Once with the window shown and in front, once with another program's window covering it, or minimized when the cover leaves the page visible (`how` says which); `pageHidden` says whether the page read itself as hidden then.
   A Mac whose screen is locked or asleep reports no window as hidden, even a minimized one, so its covered reading is the window at rest unhidden: compare covered readings only where `pageHidden` is true.
   An isolated launch draws its window opaque, so the translucent material a person's window has is not in the reading.
+- **First word.**
+  Five short questions typed into the message box (`scripts/board/firstWord.ts`), each answered by the stand-in in one request whose first words it sends at once and whose rest it holds back for a second and a half: the time from Enter to that request reaching the stand-in, from the request to the first words drawn on the reply line, and from Enter to those words, all on the wall clock.
+  The printed numbers are the medians of the five.
 - **Requests.**
   Every model request a typed `hi` causes, and every one a read-only question about two named files in a seeded project causes, from its Enter until no request has arrived for three seconds and the first mate is idle (for the question, until the crewmate's answer, so a later wake of the first mate is not counted): who asked, the model, the number of tools and the characters of its system text, its tools and its messages.
   Once with the first mate on Claude through its own client, and once on the stand-in's provider through Pi.
